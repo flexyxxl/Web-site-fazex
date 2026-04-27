@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fazliddin Abduraxmonov</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,60,60,0.12) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -10%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,60,60,0.07) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Avatar */
+  .avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #ff3c3c;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff3c3c, #ff7b00, #ff3c3c, #cc0000, #ff3c3c);
+    z-index: -1;
+    animation: spin 4s linear infinite;
+    opacity: 0.7;
+  }
+
+  .avatar-outer {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Name */
+  .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .handle {
+    font-size: 13px;
+    color: #555;
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    animation: fadeDown 0.6s 0.15s ease both;
+  }
+
+  /* Bio */
+  .bio {
+    text-align: center;
+    margin: 16px 0 28px;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .bio-quote {
+    font-size: 15px;
+    font-weight: 300;
+    color: #aaa;
+    line-height: 1.6;
+    position: relative;
+    display: inline-block;
+    padding: 0 20px;
+  }
+
+  .bio-quote::before,
+  .bio-quote::after {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #ff3c3c;
+    position: absolute;
+    top: -4px;
+  }
+
+  .bio-quote::before { left: 0; }
+  .bio-quote::after { right: 0; bottom: auto; top: -4px; }
+
+  /* Links */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,60,60,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .link-card:hover {
+    border-color: #ff3c3c44;
+    transform: translateY(-2px);
+    background: #141414;
+  }
+
+  .link-card:hover::before { opacity: 1; }
+
+  .link-card:nth-child(1) { animation-delay: 0.3s; }
+  .link-card:nth-child(2) { animation-delay: 0.4s; }
+  .link-card:nth-child(3) { animation-delay: 0.5s; }
+
+  .icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .icon-box svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ig-bg { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+  .tt-bg { background: #000; border: 1px solid #222; }
+  .tg-bg { background: #229ED9; }
+
+  .link-info { flex: 1; }
+  .link-name { font-size: 14px; font-weight: 500; color: #fff; }
+  .link-user { font-size: 12px; color: #555; margin-top: 1px; }
+
+  .link-arrow {
+    color: #333;
+    font-size: 20px;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .link-card:hover .link-arrow {
+    color: #ff3c3c;
+    transform: translateX(3px);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e1e1e, transparent);
+    margin: 28px 0 16px;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.5px;
+  }
+
+  .footer span {
+    color: #ff3c3c;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar-outer">
+      <div class="avatar-ring"></div>
+      <div class="avatar">FA</div>
+    </div>
+  </div>
+
+  <!-- Name -->
+  <h1 class="name">Fazliddin Abduraxmonov</h1>
+  <p class="handle">@fazeeex</p>
+
+  <!-- Bio -->
+  <div class="bio">
+    <p class="bio-quote">Taslim bo'lish yo'q</p>
+  </div>
+
+  <!-- Links -->
+  <div class="links">
+
+    <!-- Instagram -->
+    <a class="link-card" href="https://instagram.com/fazeeex" target="_blank" rel="noopener">
+      <div class="icon-box ig-bg">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-name">Instagram</div>
+        <div class="link-user">@fazeeex</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <!-- TikTok -->
+    <a class="link-card" href="https://tiktok.com/@fazeeex" target="_blank" rel="noopener">
+      <div class="icon-box tt-bg">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.76a4.85 4.85 0 01-1.02-.07z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-name">TikTok</div>
+        <div class="link-user">@fazeeex</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <!-- Telegram -->
+    <a class="link-card" href="https://t.me/baxriddinovicch" target="_blank" rel="noopener">
+      <div class="icon-box tg-bg">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.69 7.97c-.12.58-.46.72-.94.45l-2.56-1.89-1.23 1.19c-.14.14-.25.25-.51.25l.18-2.6 4.72-4.27c.2-.18-.04-.28-.32-.1L7.54 14.6l-2.49-.78c-.54-.17-.55-.54.12-.8l9.72-3.74c.45-.16.84.11.75.52z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-name">Telegram</div>
+        <div class="link-user">@baxriddinovicch</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <div class="divider"></div>
+  <p class="footer">© 2026 · <span>Fazliddin</span> · Taslim bo'lish yo'q</p>
+
+</div>
+</body>
+</html>
